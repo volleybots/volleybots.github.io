@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VolleyBots: A Testbed for Multi-Drone Volleyball</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+  <!-- Global Project Navigation (visible at top, hides on scroll) -->
+  <nav class="nav-global" id="navGlobal">
+    <div class="nav-global-content">
+      <div class="nav-global-links">
+        <a href="#" class="active" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">VolleyBots</a>
+        <a href="https://hi-co-self-play.github.io" target="_blank">HCSP</a>
+        <a href="https://arxiv.org/pdf/2509.24892" target="_blank">JuggleRL</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sticky Navigation Bar (appears on scroll, replaces global nav) -->
+  <nav class="nav-sticky-bar" id="navStickyBar">
+    <div class="nav-sticky-content">
+      <div class="nav-title-wrapper" id="navTitleWrapper">
+        <a class="nav-sticky-title" href="#" onclick="return false;">
+          VolleyBots
+          <i class="fas fa-chevron-down nav-title-chevron"></i>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-header">Explore Projects</div>
+          <a class="nav-project-card" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
+            <div class="nav-project-card-title active-project">VolleyBots</div>
+            <div class="nav-project-card-desc">A Testbed for Multi-Drone Volleyball Game Combining Motion Control and Strategic Play</div>
+          </a>
+          <a class="nav-project-card" href="https://hi-co-self-play.github.io" target="_blank">
+            <div class="nav-project-card-title">HCSP</div>
+            <div class="nav-project-card-desc">Mastering Multi-Drone Volleyball through Hierarchical Co-Self-Play Reinforcement Learning</div>
+          </a>
+          <a class="nav-project-card" href="https://arxiv.org/pdf/2509.24892" target="_blank">
+            <div class="nav-project-card-title">JuggleRL</div>
+            <div class="nav-project-card-desc">Mastering Ball Juggling with a Quadrotor via Deep Reinforcement Learning</div>
+          </a>
+        </div>
+      </div><!-- /.nav-title-wrapper -->
+      <div class="nav-sticky-links" id="navStickyLinks">
+        <a href="#abstract">Abstract</a>
+        <a href="#overview">Overview</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#videos">Videos</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+      <button class="nav-mobile-toggle" id="navMobileToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header id="page-header">
+    <div class="container header-content">
+      <div class="venue-badge">NeurIPS 2025 Datasets &amp; Benchmarks Track</div>
+      <h1>VolleyBots: A Testbed for Multi-Drone Volleyball<br>Game Combining Motion Control and Strategic Play</h1>
+
+      <div class="authors">
+        <p>
+          Zelai Xu<sup>*</sup>,
+          Ruize Zhang<sup>*</sup>,
+          Chao Yu<sup>†</sup>,
+          Huining Yuan,
+          Xiangmin Yi,
+          Shilong Ji,<br>
+          Chuqi Wang,
+          Wenhao Tang,
+          Feng Gao,
+          Wenbo Ding,
+          Xinlei Chen,
+          Yu Wang<sup>†</sup>
+        </p>
+        <p class="affiliations">Tsinghua University </p>
+        <p style="font-size: 0.9rem; color: #888;">
+          <sup>*</sup>Equal contribution. &nbsp;<sup>†</sup>Corresponding authors.
+        </p>
+      </div>
+
+      <div class="links">
+        <a href="https://arxiv.org/abs/2502.01932" target="_blank" class="btn">
+          <i class="ai ai-arxiv"></i> arXiv
+        </a>
+        <a href="https://github.com/thu-uav/VolleyBots" target="_blank" class="btn">
+          <i class="fab fa-github"></i> Code
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Abstract -->
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>
+          Robot sports, characterized by well-defined objectives, explicit rules, and dynamic interactions, present ideal scenarios for demonstrating embodied intelligence. In this paper, we present <strong>VolleyBots</strong>, a novel robot sports testbed where multiple drones cooperate and compete in the sport of volleyball under physical dynamics. VolleyBots integrates three features within a unified platform: <strong>competitive and cooperative gameplay</strong>, <strong>turn-based interaction structure</strong>, and <strong>agile 3D maneuvering</strong>. These intertwined features yield a complex problem combining motion control and strategic play, with no available expert demonstrations. We provide a comprehensive suite of tasks ranging from single-drone drills to multi-drone cooperative and competitive tasks, accompanied by baseline evaluations of representative reinforcement learning (RL), multi-agent reinforcement learning (MARL) and game-theoretic algorithms. Simulation results show that on-policy RL methods outperform off-policy methods in single-agent tasks, but both approaches struggle in complex tasks that combine motion control and strategic play. We additionally design a hierarchical policy which achieves 69.5% win rate against the strongest baseline in the 3 vs 3 task, demonstrating its potential for tackling the complex interplay between low-level control and high-level strategy. To highlight VolleyBots’ sim-to-real potential, we further demonstrate the zero-shot deployment of a policy trained entirely in simulation on real-world drones.
+        </p>
+      </section>
+
+      <!-- Overview -->
+      <section id="overview">
+        <h2>Overview</h2>
+        <ul>
+          <li>We introduce <strong>VolleyBots</strong>, a novel robot sports environment centered on drone volleyball, featuring mixed competitive and cooperative game dynamics, turn-based interactions, and agile 3D maneuvering while demanding both motion control and strategic play.</li>
+          <li>We release a curriculum of tasks, ranging from single-drone drills to multi-drone cooperative plays and competitive matchups, and baseline evaluations of representative RL, MARL and game-theoretic algorithms, facilitating reproducible research and comparative assessments.</li>
+          <li>We design a hierarchical policy that achieves a 69.5% win rate against the strongest baseline in the 3 vs 3 task, offering a promising solution for tackling the complex interplay between low-level control and high-level strategy.</li>
+        </ul>
+
+        <div class="figure-container">
+          <img src="figs/fig_overview.png" alt="VolleyBots system overview" style="max-width: 90%;">
+          <p class="caption">Figure 1. Overview of the VolleyBots Testbed. VolleyBots comprises three components: (1) Environment, supported by Isaac Sim, which defines entities, observations, actions, and reward functions; (2) Tasks, including 3 single-agent tasks, 3 multi-agent cooperative tasks, and 3 multi-agent competitive tasks; and (3) Algorithms, encompassing RL, MARL, and game-theoretic algorithms. </p>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section id="tasks">
+        <h2>Tasks</h2>
+        <p>
+          Inspired by the way humans progressively learn to play volleyball, we introduce a series of tasks that systematically assess both low-level motion control and high-level strategic play.
+        </p>
+
+        <div class="figure-container">
+          <img src="figs/fig_task_overview.png" alt="VolleyBots task overview" style="max-width: 95%;">
+          <p class="caption"> Figure 2. Proposed tasks in the VolleyBots testbed, inspired by the process of human learning in volleyball. Single-agent tasks evaluate low-level control, while multi-agent cooperative and competitive tasks integrate high-level decision-making with low-level control. </p>
+        </div>
+
+        <h3>Single-Agent Tasks</h3>
+        <p>
+          Single-agent tasks focus on individual drone motion control, requiring a single quadrotor to master fundamental volleyball skills without multi-agent coordination. These tasks serve as building blocks for more complex scenarios.
+        </p>
+
+        <div class="task-grid">
+          <div class="task-card">
+            <h4>Back and Forth</h4>
+            <p>The drone sprints between two designated points to complete as many round trips as possible within the time limit.</p>
+          </div>
+          <div class="task-card">
+            <h4>Hit the Ball</h4>
+            <p>The ball is initialized directly above the drone, and the drone hits the ball once to make it land as far as possible. </p>
+          </div>
+          <div class="task-card">
+            <h4>Solo Bump</h4>
+            <p>The ball is initialized directly above the drone, and the drone bumps the ball in place to a specific height as many times as possible within the time limit.</p>
+          </div>
+          
+        </div>
+
+        <h3>Multi-Agent Cooperative Tasks</h3>
+        <p>
+          Cooperative tasks require multiple drones to coordinate in order to achieve a shared objective, combining individual motion skills with team-level communication and role assignment.
+        </p>
+
+        <div class="task-grid">
+          <div class="task-card">
+            <h4>Bump and Pass</h4>
+            <p>Two drones work together to bump and pass the ball to each other back and forth as many times as possible within the time limit. </p>
+          </div>
+          <div class="task-card">
+            <h4>Set and Spike (Easy)</h4>
+            <p>Two drones take on the role of a setter and an attacker. The setter passes the ball to the attacker, and the attacker then spikes the ball downward to the target region on the opposing side. </p>
+          </div>
+          <div class="task-card">
+            <h4>Set and Spike (Hard)</h4>
+            <p>Similar to Set and Spike (Easy) task, two drones act as a setter and an attacker to set and spike the ball to the opposing side. The difference is that there is a rule-based defense board on the opposing side to intercept the attacker's spike. </p>
+          </div>
+        </div>
+
+        <h3>Multi-Agent Competitive Tasks</h3>
+        <p>
+          Competitive tasks pit two opposing teams against each other under standard volleyball rules, combining all individual skills and cooperative strategies in an adversarial setting. These tasks represent the core benchmark of VolleyBots.
+        </p>
+
+        <div class="task-grid">
+          <div class="task-card">
+            <h4>1 vs 1</h4>
+            <p>One drone on each side competes against the other in a volleyball match and wins by hitting the ball in the opponent's court. When the ball is on its side, the drone is allowed only one hit to return the ball to the opponent's court. </p>
+          </div>
+          <div class="task-card">
+            <h4>3 vs 3</h4>
+            <p>Three drones on each side form a team to compete against the other team in a volleyball match. The drones in the same team cooperate to serve, pass, spike, and defend within the standard rule of three hits per side. </p>
+          </div>
+          <div class="task-card">
+            <h4>6 vs 6</h4>
+            <p>Six drones per side form teams on a full-size court under the standard three-hits-per-side rule of real-world volleyball.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Experiments -->
+      <section id="experiments">
+        <h2>Experiments</h2>
+        <p>
+          We evaluate a comprehensive set of baselines across all three task categories. For single-agent tasks, we compare on-policy and off-policy RL algorithms. For cooperative tasks, we evaluate MARL methods. For competitive tasks, we apply game-theoretic approaches including Self-Play (SP), Fictitious Self-Play (FSP), and Policy-Space Response Oracles (PSRO) variants.
+        </p>
+
+        <h3>Single-Agent Results</h3>
+        <p>
+          For each algorithm, the same set of hyperparameters is used across all tasks to assess its cross-task robustness, while different algorithms are independently tuned for fairness. On-policy RL methods consistently outperform off-policy approaches on single-agent tasks. We also compare their performance under different action spaces. The final results indicate that PRT slightly outperforms CTBR in most tasks. The averaged results over 5 seeds are shown in Table 1.
+        </p>
+        <div class="figure-container">
+          <img src="figs/table_single-agent.png" alt="Single-agent task results" style="max-width: 80%;">
+          <p class="caption">Table 1. Benchmark result of single-agent tasks with different action spaces, including Collective Thrust and Body Rates (CTBR) and Per-Rotor Thrust (PRT). Back and Forth is evaluated by the number of round trips, Hit the Ball is evaluated by the hitting distance, and Solo Bump is evaluated by the number of bumps achieving a certain height. </p>
+        </div>
+
+        <h3>Multi-Agent Cooperative Results</h3>
+        <p>
+          Comparing the MARL algorithms, on-policy methods also outperform off-policy approaches.
+          We use MAPPO as the default algorithm in subsequent experiments for its consistently strong performance and efficiency.
+          As for different reward functions, it is clear that using reward shaping leads to better performance, especially in more complex tasks like Set and Spike (Hard).
+          The averaged results over 5 seeds are shown in Table 2.
+        </p>
+        <div class="figure-container">
+          <img src="figs/table_multi-agent-cooperative.png" alt="Multi-agent cooperative task results" style="max-width: 85%;">
+          <p class="caption">Table 2. Benchmark result of multi-agent cooperative tasks with different reward settings including without and with shaping reward. Bump and Pass is evaluated by the number of bumps, Set the Spike (Easy) and Set the Spike (Hard) are evaluated by the success rate. </p>
+        </div>
+
+        <h3>Multi-Agent Competitive Results</h3>
+        <p>
+          We evaluate four game-theoretic algorithms including Self-play (SP), Fictitious Self-Play (FSP), Policy-Space Response Oracles (PSRO) with a uniform meta-solver (PSRO<sub>Uniform</sub>), and a Nash meta-solver (PSRO<sub>Nash</sub>) in multi-agent competitive tasks. We evaluate their performance using approximate exploitability, the average win rate against other learned policies, and Elo rating.
+          In the most difficult 6 vs 6 task, none of the methods converges to an effective strategy. Therefore, we focus our benchmark results on the 1 vs 1 and 3 vs 3 settings. </p>
+        <div class="figure-container">
+          <img src="figs/table_multi-agent-competitive.png" alt="Multi-agent competitive task results" style="max-width: 85%;">
+          <p class="caption">Table 3. Benchmark result of multi-agent competitive tasks including 1 vs 1 and 3 vs 3 with different evaluation metrics. </p>
+        </div>
+
+        <h3>Hierarchical Policy</h3>
+        <p>
+          To tackle the complex interplay between low-level motion control and high-level strategy in the 3 vs 3 task, we design a hierarchical policy consisting of two levels. At the low level, five primitive drills — Hover, Serve, Pass, Set, and Attack — are individually trained with PPO, each focused on a specific motion skill. At the high level, a rule-based strategy selects which drill to activate based on the current game state, such as the ball's position and the team's hit count. This decoupled design allows each component to be optimized independently. As shown below, the hierarchical policy achieves a <strong>69.5% win rate</strong> against the strongest baseline (SP) over 1,000 evaluation episodes, demonstrating its effectiveness in combining motion control and strategic decision-making.
+        </p>
+        <div class="figure-container">
+          <img src="figs/hier.png" alt="Hierarchical policy demonstration" style="max-width: 50%;">
+          <p class="caption">Figure 3. Demonstration of the hierarchical policy selecting Serve and Attack drills in the 3 vs 3 task.</p>
+        </div>
+
+      </section>
+
+      <!-- Videos -->
+      <section id="videos">
+        <h2>Videos</h2>
+        <p>
+          The following videos showcase learned behaviors across all task categories, including single-agent skill demonstrations, multi-agent cooperative tasks, multi-agent competitive tasks, the hierarchical policy in the 3 vs 3 task, and real-world deployment of the Solo Bump task.
+        </p>
+
+        <h3>Single-Agent Tasks</h3>
+        <div class="video-grid video-grid-3">
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/SIngle_backandforth.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Back and Forth</p>
+          </div>
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/Single_hit.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Hit the Ball</p>
+          </div>
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/Single_juggle.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Solo Bump</p>
+          </div>
+        </div>
+
+        <h3>Multi-Agent Cooperative Tasks</h3>
+        <div class="video-grid video-grid-3">
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/Multi_juggle.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Bump and Pass</p>
+          </div>
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/Multiattack-Easy.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Set and Spike (Easy)</p>
+          </div>
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/Multiattack-Hard.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Set and Spike (Hard)</p>
+          </div>
+        </div>
+
+        <h3>Multi-Agent Competitive Tasks</h3>
+        <div class="video-grid video-grid-3">
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/1v1.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">1 vs 1</p>
+          </div>
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/3v3.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">3 vs 3</p>
+          </div>
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/6v6.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">6 vs 6</p>
+          </div>
+        </div>
+
+        <h3>Hierarchical Policy</h3>
+        <div class="video-grid video-grid-2">
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/hier/hier_serve.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">3 vs 3: Serve</p>
+          </div>
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/hier/hier_rally.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">3 vs 3: Rally</p>
+          </div>
+        </div>
+
+        <h3>Real-World Deployment</h3>
+        <div class="video-grid video-grid-1">
+          <div class="video-item">
+            <video controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px;">
+              <source src="videos/real_juggle.mp4" type="video/mp4">
+            </video>
+            <p class="video-caption">Real-World Deployment: Solo Bump</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- BibTeX -->
+      <section id="bibtex">
+        <h2>BibTeX</h2>
+        <p>If you find our work useful, please cite our paper:</p>
+        <div class="citation-block">
+          <button class="copy-btn" id="copyBtn" onclick="copyBibtex()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+          <pre id="bibtex-code">@inproceedings{xu2025volleybots,
+  title={VolleyBots: A Testbed for Multi-Drone Volleyball Game Combining Motion Control and Strategic Play},
+  author={Xu, Zelai and Zhang, Ruize and Yu, Chao and Yuan, Huining and Yi, Xiangmin
+          and Ji, Shilong and Wang, Chuqi and Tang, Wenhao and Gao, Feng
+          and Ding, Wenbo and Chen, Xinlei and Wang, Yu},
+  booktitle={Proceedings of the Neural Information Processing Systems (NeurIPS)
+             Datasets and Benchmarks Track},
+  year={2025}
+}</pre>
+        </div>
+      </section>
+
+    </div><!-- /.container -->
+  </main>
+
+  <footer>
+    <p>
+      © 2025 VolleyBots Project, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.
+    </p>
+  </footer>
+
+  <!-- Scroll-to-Top Button -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+    (function () {
+      var navGlobal        = document.getElementById('navGlobal');
+      var navBar           = document.getElementById('navStickyBar');
+      var pageHeader       = document.getElementById('page-header');
+      var scrollTopBtn     = document.getElementById('scrollTop');
+      var navTitleWrapper  = document.getElementById('navTitleWrapper');
+      var sectionIds       = ['abstract', 'overview', 'tasks', 'experiments', 'videos', 'bibtex'];
+
+      // ── Sticky nav: IntersectionObserver watches when header leaves viewport ──
+      if (pageHeader && 'IntersectionObserver' in window) {
+        var headerObserver = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) {
+            navBar.classList.add('visible');
+            navGlobal.classList.add('hidden');
+          } else {
+            navBar.classList.remove('visible');
+            navGlobal.classList.remove('hidden');
+          }
+        }, { rootMargin: '-60px 0px 0px 0px', threshold: 0 });
+        headerObserver.observe(pageHeader);
+      }
+
+      // ── Active section highlighting + scroll-to-top ──
+      window.addEventListener('scroll', function () {
+        var links = document.querySelectorAll('.nav-sticky-links a');
+        var current = '';
+        sectionIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && window.scrollY >= el.offsetTop - 80) current = id;
+        });
+        links.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+        });
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ── Project dropdown toggle ──
+      navTitleWrapper.querySelector('.nav-sticky-title').addEventListener('click', function (e) {
+        e.preventDefault();
+        navTitleWrapper.classList.toggle('open');
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function (e) {
+        if (!navTitleWrapper.contains(e.target)) {
+          navTitleWrapper.classList.remove('open');
+        }
+      });
+
+      // Close dropdown on scroll
+      window.addEventListener('scroll', function () {
+        navTitleWrapper.classList.remove('open');
+      }, { passive: true });
+
+      // ── Mobile Toggle ──
+      var mobileToggle   = document.getElementById('navMobileToggle');
+      var navStickyLinks = document.getElementById('navStickyLinks');
+
+      mobileToggle.addEventListener('click', function () {
+        this.classList.toggle('active');
+        navStickyLinks.classList.toggle('mobile-open');
+      });
+
+      navStickyLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileToggle.classList.remove('active');
+          navStickyLinks.classList.remove('mobile-open');
+        });
+      });
+    })();
+
+    // ── Copy BibTeX ──
+    function copyBibtex() {
+      var text = document.getElementById('bibtex-code').innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        var btn = document.getElementById('copyBtn');
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(function () {
+          btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
